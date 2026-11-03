@@ -67,6 +67,8 @@ export default function InterviewCard({
     year: "numeric",
   });
 
+  const displaySkills = Array.from(new Set(skills.map((s) => s.trim()).filter(Boolean)));
+
   return (
     <div
       id={id}
@@ -176,11 +178,11 @@ export default function InterviewCard({
             <span style={{ color: "var(--text-muted)", fontSize: "11px" }}>·</span>
             <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>{formattedDate}</span>
           </div>
-          {skills.length > 0 && (
+          {displaySkills.length > 0 && (
             <div style={{ display: "flex", gap: "6px", marginTop: "8px", flexWrap: "wrap" }}>
-              {skills.map((skill) => (
+              {displaySkills.map((skill, idx) => (
                 <span
-                  key={skill}
+                  key={`${skill}-${idx}`}
                   style={{
                     fontSize: "11px",
                     color: "var(--text-muted)",

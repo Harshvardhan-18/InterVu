@@ -228,8 +228,13 @@ async def _run_research(company: str, role: str, emit: Emit = None) -> dict[str,
 
 def _blueprint_skills(blueprint: dict[str, Any] | None, limit: int = 4) -> list[str]:
     skills: list[str] = []
+    seen: set[str] = set()
     for section in (blueprint or {}).get("sections", []):
-        skills.extend(section.get("focus_areas", [])[:2])
+        for area in section.get("focus_areas", [])[:2]:
+            area_str = str(area).strip()
+            if area_str and area_str not in seen:
+                seen.add(area_str)
+                skills.append(area_str)
     return skills[:limit]
 
 

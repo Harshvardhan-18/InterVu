@@ -9,7 +9,8 @@ env/
 dist/
 build/
 .pytest_cache/
-
+tests
+intervu-mobile
 # Env
 .env
 *.env
